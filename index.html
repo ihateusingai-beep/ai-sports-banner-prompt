@@ -6,10 +6,13 @@
 <title>將軍澳培智學校 ｜ AI運動會 Banner 提詞器</title>
 <meta name="description" content="將軍澳培智學校 AI運動會 Banner 設計提詞器 — 教學引子 + 圖卡 wizard">
 <!-- MARKER: STYLE-ST12-14 -->
+<!-- MARKER: STYLE-ST15-17 -->
+<!-- MARKER: FIXED-BANNER-TEXT-T1 -->
 <!-- MARKER: V5-VOCAB-EXPAND -->
 <!-- PREV: V2-SPLIT-TEXT-LAYOUT -->
 <!-- V5: story/who/include +4 each with JPG -->
 <!-- STYLE-ST12-14: 日本動漫 / 美國動漫 / 獎門狗風 -->
+<!-- STYLE-ST15-17: 百分百感覺 / 牛仔漫畫 / 美漫英雄 -->
 <style>
   :root {
     --green: #16a34a;
@@ -272,6 +275,47 @@
   .field-speak:active { transform: scale(0.95); background: #bbf7d0; }
   .field-speak:disabled { opacity: 0.45; cursor: not-allowed; }
 
+
+  .fixed-lock {
+    flex: 0 0 auto;
+    background: linear-gradient(180deg,#ecfdf5,#dcfce7);
+    border: 2px solid #16a34a;
+    border-radius: 0.85rem;
+    padding: 0.55rem 0.7rem 0.6rem;
+    text-align: center;
+  }
+  .fixed-lock .fl-badge {
+    display: inline-block; font-size: 0.72rem; font-weight: 800;
+    background: #16a34a; color: #fff; border-radius: 999px;
+    padding: 0.12rem 0.55rem; margin-bottom: 0.35rem; letter-spacing: 0.02em;
+  }
+  .fixed-lock .fl-lines {
+    font-size: 0.95rem; font-weight: 800; line-height: 1.45; color: #14532d;
+    white-space: pre-line;
+  }
+  .fixed-lock .fl-note {
+    margin-top: 0.3rem; font-size: 0.72rem; font-weight: 700; color: #3f6212;
+  }
+  .result-fixed {
+    flex: 0 0 auto;
+    background: #ecfdf5; border: 2px solid #86efac; border-radius: 0.75rem;
+    padding: 0.4rem 0.55rem; text-align: center;
+  }
+  .result-fixed .rf-badge {
+    font-size: 0.7rem; font-weight: 800; color: #15803d;
+  }
+  .result-fixed .rf-lines {
+    margin-top: 0.2rem; font-size: 0.82rem; font-weight: 800;
+    color: #14532d; white-space: pre-line; line-height: 1.4;
+  }
+  .card.fixed-dup {
+    opacity: 0.42; cursor: not-allowed; filter: grayscale(0.35);
+  }
+  .card.fixed-dup .cl::after {
+    content: '（已鎖）';
+    display: block; font-size: 0.65rem; font-weight: 700; color: #166534;
+  }
+
   /* Result step 8 */
   .result-wrap {
     flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 0.4rem; overflow: hidden;
@@ -405,10 +449,17 @@
         <div class="wiz-panel" data-step="7" id="panel-7"><h2>藝術風格</h2><p class="hint">可揀 1–3 個（撳加 · 再撳減）</p><div class="card-grid" id="grid-7"></div></div>
         <div class="wiz-panel" data-step="8" id="panel-8">
           <h2>標題同文字</h2>
-          <p class="hint">標題可多選 · 自訂字可空</p>
+          <p class="hint">固定三行必印 · 額外標題可選 · 自訂字可空</p>
           <div class="text-step">
+            <div class="fixed-lock" id="fixedLockBox" aria-label="固定 Banner 文字">
+              <div class="fl-badge">🔒 固定字 · 必印</div>
+              <div class="fl-lines" id="fixedLockLines">2026-2027年度
+獅子會姊妹學校
+躍動共融愛・智趣創未來</div>
+              <div class="fl-note">每次出圖必有呢三行 · 唔使再揀</div>
+            </div>
             <div class="text-block">
-              <h3>① Banner 標題（可揀 1–3）</h3>
+              <h3>① 額外標題（可空 · 可揀 1–3）</h3>
               <div class="card-grid" id="grid-title"></div>
             </div>
             <div class="field-wrap">
@@ -440,6 +491,12 @@
           <h2>你的提詞</h2>
           <p class="hint">揀語言 · 複製去 AI 出圖</p>
           <div class="result-wrap">
+            <div class="result-fixed" id="resultFixed" aria-label="固定字已鎖">
+              <div class="rf-badge">🔒 固定字已鎖 · 必印畫面</div>
+              <div class="rf-lines" id="resultFixedLines">2026-2027年度
+獅子會姊妹學校
+躍動共融愛・智趣創未來</div>
+            </div>
             <div class="sum-chips" id="sumChips" aria-label="已選摘要"></div>
             <div class="lang-tabs" role="tablist">
               <button type="button" class="on" data-lang="zh" id="tabZh">繁中</button>
@@ -473,6 +530,7 @@
   // MARKER: STORY-S1-S6-IMG
   // MARKER: AI-A1-A6-IMG
   // MARKER: STYLE-ST12-14
+  // MARKER: STYLE-ST15-17
 
   var TEACH_N = 3;
   var WIZ_N = 10;
@@ -574,19 +632,34 @@
         { id: 'st11', emoji: '✨', zh: '柔光動畫', zhCn: '柔光动画', en: 'soft-light 2D animation still frame', img: 'img/style/st11.jpg' },
         { id: 'st12', emoji: '🎌', zh: '日本動漫', zhCn: '日本动漫', en: 'Japanese anime style, clean cel shading, big expressive eyes, vibrant school-sports energy', img: 'img/style/st12.jpg' },
         { id: 'st13', emoji: '🗽', zh: '美國動漫', zhCn: '美国动漫', en: 'American cartoon style, bold outlines, bouncy shapes, bright Saturday-morning energy', img: 'img/style/st13.jpg' },
-        { id: 'st14', emoji: '🧀', zh: '獎門狗風', zhCn: '超级无敌奖门狗风', en: 'Wallace and Gromit / Aardman claymation look, handmade plasticine texture, quirky British stop-motion charm', img: 'img/style/st14.jpg' }
+        { id: 'st14', emoji: '🧀', zh: '獎門狗風', zhCn: '超级无敌奖门狗风', en: 'Wallace and Gromit / Aardman claymation look, handmade plasticine texture, quirky British stop-motion charm', img: 'img/style/st14.jpg' },
+        { id: 'st15', emoji: '💗', zh: '百分百感覺', zhCn: '百分百感觉', en: 'modern HK youth manga, soft fashion-line faces, clean screen-tone, Feel 100% magazine vibe, gentle urban school energy', img: 'img/style/st15.jpg' },
+        { id: 'st16', emoji: '🤠', zh: '牛仔漫畫', zhCn: '牛仔漫画', en: 'classic 1970s–80s HK 4-panel gag comic, Wang Sima Cowboy ink, thick brush outlines, simple faces, satirical daily-life charm', img: 'img/style/st16.jpg' },
+        { id: 'st17', emoji: '💥', zh: '美漫英雄', zhCn: '美漫英雄', en: 'Marvel/DC superhero comic book art, bold ink lines, dramatic halftone dots, dynamic foreshortening, heroic sports-poster energy', img: 'img/style/st17.jpg' }
       ]
     }
   ];
 
   var TITLE_ITEMS = [
     { id: 't1', emoji: '🏅', zh: 'AI運動會', zhCn: 'AI运动会', en: 'AI Sports Day' },
-    { id: 't2', emoji: '💚', zh: '躍動共融愛', zhCn: '跃动共融爱', en: 'Dynamic Inclusion and Compassion' },
+    { id: 't2', emoji: '💚', zh: '躍動共融愛', zhCn: '跃动共融爱', en: 'Dynamic Inclusion and Compassion', lockedDup: true },
     { id: 't3', emoji: '🎉', zh: '齊Fun共融賽', zhCn: '齐Fun共融赛', en: 'Fun Inclusive Games' },
     { id: 't4', emoji: '♾️', zh: '運動無界限', zhCn: '运动无界限', en: 'Sports Without Limits' },
-    { id: 't5', emoji: '🚀', zh: '智趣創未來', zhCn: '智趣创未来', en: 'Inspiring Innovation for the Future' },
+    { id: 't5', emoji: '🚀', zh: '智趣創未來', zhCn: '智趣创未来', en: 'Inspiring Innovation for the Future', lockedDup: true },
     { id: 't6', emoji: '🦁', zh: '同心燃未來', zhCn: '同心燃未来', en: 'Share our Love Keep our Passion' }
   ];
+
+  // MARKER: FIXED-BANNER-TEXT-T1
+  var FIXED_BANNER = {
+    zh: ['2026-2027年度', '獅子會姊妹學校', '躍動共融愛・智趣創未來'],
+    cn: ['2026-2027年度', '狮子会姊妹学校', '跃动共融爱・智趣创未来'],
+    en: ['School Year 2026-2027', 'Lions Clubs Sister Schools', 'Dynamic Inclusion & Love · Smart Fun Creates the Future']
+  };
+  var FIXED_BANNER_LINE = {
+    zh: FIXED_BANNER.zh.join('\n'),
+    cn: FIXED_BANNER.cn.join('\n'),
+    en: FIXED_BANNER.en.join('\n')
+  };
   var ORIENT_ITEMS = [
     { id: 'o1', emoji: '📄', zh: 'A4橫向', zhCn: 'A4横向', en: 'landscape A4 banner orientation' },
     { id: 'o2', emoji: '📱', zh: 'A4直向', zhCn: 'A4直向', en: 'portrait A4 poster orientation' }
@@ -609,6 +682,12 @@
   var pendingTag = null;
   var lang = 'zh';
   var sel = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], title: [], orient: [], place: [] };
+  function sanitizeTitleSel() {
+    sel.title = sel.title.filter(function (id) {
+      var it = TITLE_ITEMS.filter(function (x) { return x.id === id; })[0];
+      return it && !it.lockedDup;
+    });
+  }
   var customText = '';
   var lastPrompt = { zh: '', cn: '', en: '' };
 
@@ -754,7 +833,9 @@
     return conf.items.filter(function (it) { return ids.indexOf(it.id) !== -1; });
   }
   function findTitle() {
-    return TITLE_ITEMS.filter(function (it) { return sel.title.indexOf(it.id) !== -1; });
+    return TITLE_ITEMS.filter(function (it) {
+      return !it.lockedDup && sel.title.indexOf(it.id) !== -1;
+    });
   }
   function findOrient() {
     return ORIENT_ITEMS.filter(function (it) { return sel.orient.indexOf(it.id) !== -1; });
@@ -795,7 +876,8 @@
     if (ai.length) zhParts.push('AI元素：' + joinZh(ai, 'zh'));
     if (inc.length) zhParts.push('共融：' + joinZh(inc, 'zh'));
     if (style.length) zhParts.push('藝術風格：' + joinZh(style, 'zh'));
-    if (title.length) zhParts.push('標題文字：' + joinZh(title, 'zh') + '（清晰可讀）');
+    zhParts.push('必印清晰大字（三行，缺一不可）：\n' + FIXED_BANNER_LINE.zh);
+    if (title.length) zhParts.push('額外標題（可選）：' + joinZh(title, 'zh') + '（清晰可讀）');
     if (ct) zhParts.push('學生自訂文字：' + ct);
     if (orient.length) zhParts.push('方向：' + joinZh(orient, 'zh'));
     if (place.length) zhParts.push('排位：' + joinZh(place, 'zh'));
@@ -809,7 +891,8 @@
     if (ai.length) cnParts.push('AI元素：' + joinZh(ai, 'zhCn'));
     if (inc.length) cnParts.push('共融：' + joinZh(inc, 'zhCn'));
     if (style.length) cnParts.push('艺术风格：' + joinZh(style, 'zhCn'));
-    if (title.length) cnParts.push('标题文字：' + joinZh(title, 'zhCn') + '（清晰可读）');
+    cnParts.push('必印清晰大字（三行，缺一不可）：\n' + FIXED_BANNER_LINE.cn);
+    if (title.length) cnParts.push('额外标题（可选）：' + joinZh(title, 'zhCn') + '（清晰可读）');
     if (ct) cnParts.push('学生自订文字：' + ct);
     if (orient.length) cnParts.push('方向：' + joinZh(orient, 'zhCn'));
     if (place.length) cnParts.push('排位：' + joinZh(place, 'zhCn'));
@@ -823,7 +906,8 @@
     if (ai.length) enParts.push('AI elements: ' + joinEn(ai));
     if (inc.length) enParts.push('inclusion: ' + joinEn(inc));
     if (style.length) enParts.push('art style: ' + joinEn(style));
-    if (title.length) enParts.push('banner title text (clear readable): "' + joinEn(title) + '"');
+    enParts.push('MUST print these three clear large text lines on the banner (all required, missing none):\n' + FIXED_BANNER_LINE.en);
+    if (title.length) enParts.push('optional extra title text (clear readable): "' + joinEn(title) + '"');
     if (ct) enParts.push('student custom text on banner: "' + ct + '"');
     if (orient.length) enParts.push('orientation: ' + joinEn(orient));
     if (place.length) enParts.push('composition placement: ' + joinEn(place));
@@ -835,11 +919,13 @@
   }
 
   function renderResult() {
+    sanitizeTitleSel();
     buildPrompts();
     var chips = [];
     function addChip(label, items, key) {
       items.forEach(function (it) { chips.push(label + it[key || 'zh']); });
     }
+    chips.push('🔒固定三行');
     addChip('', findItems(1, sel[1]));
     addChip('', findItems(2, sel[2]));
     addChip('', findItems(3, sel[3]));
@@ -852,6 +938,9 @@
     addChip('', findPlace());
     if ((customText || '').trim()) chips.push('字:' + customText.trim());
     sumChips.innerHTML = chips.map(function (c) { return '<span>' + c + '</span>'; }).join('');
+
+    var rfl = document.getElementById('resultFixedLines');
+    if (rfl) rfl.textContent = FIXED_BANNER_LINE[lang] || FIXED_BANNER_LINE.zh;
 
     promptOut.textContent = lastPrompt[lang] || lastPrompt.zh;
     if (lang === 'cn') negText.textContent = NEG_CN;
@@ -982,11 +1071,12 @@
     var isMultiTag = stepTag === 'title';
     var html = '';
     items.forEach(function (it) {
-      var isSel = selectedIds.indexOf(it.id) !== -1;
-      var isPend = !locked && !isMultiTag && pendingId === it.id && wizStep === 9 && pendingTag === stepTag;
-      var cls = 'card' + (isSel ? ' selected' : '') + (isPend ? ' pending' : '') + (locked ? ' disabled' : '');
+      var isDup = !!(it.lockedDup && stepTag === 'title');
+      var isSel = !isDup && selectedIds.indexOf(it.id) !== -1;
+      var isPend = !locked && !isDup && !isMultiTag && pendingId === it.id && wizStep === 9 && pendingTag === stepTag;
+      var cls = 'card' + (isSel ? ' selected' : '') + (isPend ? ' pending' : '') + (locked || isDup ? ' disabled' : '') + (isDup ? ' fixed-dup' : '');
       html += '<button type="button" class="' + cls + '" data-id="' + it.id + '" data-tag="' + stepTag + '"' +
-        (locked ? ' aria-disabled="true" data-locked="1"' : '') +
+        (locked || isDup ? ' aria-disabled="true" data-locked="1"' : '') +
         ' aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
         speakBtnHtml(it.zh) +
         '<div class="ce" aria-hidden="true">' + it.emoji + '</div><div class="cl">' + it.zh + '</div></button>';
@@ -999,7 +1089,10 @@
   }
 
   function renderStepText() {
+    sanitizeTitleSel();
     renderChoiceGrid('grid-title', TITLE_ITEMS, sel.title, 'title', false);
+    var fl = document.getElementById('fixedLockLines');
+    if (fl) fl.textContent = FIXED_BANNER_LINE.zh;
     var inp = document.getElementById('customText');
     if (inp && inp.value !== customText) inp.value = customText;
     if (typeof syncCustomSpeakBtn === 'function') syncCustomSpeakBtn();
@@ -1020,7 +1113,7 @@
     var btn = e.currentTarget;
     if (btn.getAttribute('data-locked') === '1' || btn.classList.contains('disabled')) {
       if (!(e.target && e.target.closest && e.target.closest('.speak-btn'))) {
-        toast('請先揀方向');
+        toast(btn.classList.contains('fixed-dup') ? '呢句已喺固定三行' : '請先揀方向');
       }
       return;
     }
