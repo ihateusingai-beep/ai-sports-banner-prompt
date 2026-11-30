@@ -7,6 +7,7 @@
 <meta name="description" content="將軍澳培智學校 AI運動會 Banner 設計提詞器 — 教學引子 + 圖卡 wizard">
 <!-- MARKER: STYLE-ST12-14 -->
 <!-- MARKER: STYLE-ST15-17 -->
+<!-- MARKER: STYLE-PROMPT-LONG -->
 <!-- MARKER: FIXED-BANNER-TEXT-T1 -->
 <!-- MARKER: V5-VOCAB-EXPAND -->
 <!-- PREV: V2-SPLIT-TEXT-LAYOUT -->
@@ -531,6 +532,7 @@
   // MARKER: AI-A1-A6-IMG
   // MARKER: STYLE-ST12-14
   // MARKER: STYLE-ST15-17
+  // MARKER: STYLE-PROMPT-LONG
 
   var TEACH_N = 3;
   var WIZ_N = 10;
@@ -619,23 +621,23 @@
     {
       key: 'style', title: '藝術風格', mode: 'multi', max: 3,
       items: [
-        { id: 'st1', emoji: '🍃', zh: '吉卜力風', zhCn: '吉卜力风', en: 'Studio Ghibli inspired soft pastel watercolor, warm gentle light', img: 'img/style/st1.jpg' },
-        { id: 'st2', emoji: '😊', zh: '可愛插畫', zhCn: '可爱插画', en: 'cute friendly children illustration', img: 'img/style/st2.jpg' },
-        { id: 'st3', emoji: '🎨', zh: '水彩溫柔', zhCn: '水彩温柔', en: 'soft gentle watercolor painting', img: 'img/style/st3.jpg' },
-        { id: 'st4', emoji: '🧁', zh: '粉彩童趣', zhCn: '粉彩童趣', en: 'pastel kids picture-book style', img: 'img/style/st4.jpg' },
-        { id: 'st5', emoji: '🪧', zh: '平面海報', zhCn: '平面海报', en: 'flat bold poster graphic design', img: 'img/style/st5.jpg' },
-        { id: 'st6', emoji: '⬜', zh: '簡潔現代', zhCn: '简洁现代', en: 'clean modern simple graphic', img: 'img/style/st6.jpg' },
-        { id: 'st7', emoji: '🖍️', zh: '蠟筆手繪', zhCn: '蜡笔手绘', en: 'crayon hand-drawn childlike style', img: 'img/style/st7.jpg' },
-        { id: 'st8', emoji: '🧸', zh: '黏土公仔', zhCn: '粘土公仔', en: 'cute claymation clay figure look', img: 'img/style/st8.jpg' },
-        { id: 'st9', emoji: '📄', zh: '紙藝剪貼', zhCn: '纸艺剪贴', en: 'paper-cut collage craft style', img: 'img/style/st9.jpg' },
-        { id: 'st10', emoji: '✏️', zh: '漫畫線稿', zhCn: '漫画线稿', en: 'clean comic line art with soft color fill', img: 'img/style/st10.jpg' },
-        { id: 'st11', emoji: '✨', zh: '柔光動畫', zhCn: '柔光动画', en: 'soft-light 2D animation still frame', img: 'img/style/st11.jpg' },
-        { id: 'st12', emoji: '🎌', zh: '日本動漫', zhCn: '日本动漫', en: 'Japanese anime style, clean cel shading, big expressive eyes, vibrant school-sports energy', img: 'img/style/st12.jpg' },
-        { id: 'st13', emoji: '🗽', zh: '美國動漫', zhCn: '美国动漫', en: 'American cartoon style, bold outlines, bouncy shapes, bright Saturday-morning energy', img: 'img/style/st13.jpg' },
-        { id: 'st14', emoji: '🧀', zh: '獎門狗風', zhCn: '超级无敌奖门狗风', en: 'Wallace and Gromit / Aardman claymation look, handmade plasticine texture, quirky British stop-motion charm', img: 'img/style/st14.jpg' },
-        { id: 'st15', emoji: '💗', zh: '百分百感覺', zhCn: '百分百感觉', en: 'modern HK youth manga, soft fashion-line faces, clean screen-tone, Feel 100% magazine vibe, gentle urban school energy', img: 'img/style/st15.jpg' },
-        { id: 'st16', emoji: '🤠', zh: '牛仔漫畫', zhCn: '牛仔漫画', en: 'classic 1970s–80s HK 4-panel gag comic, Wang Sima Cowboy ink, thick brush outlines, simple faces, satirical daily-life charm', img: 'img/style/st16.jpg' },
-        { id: 'st17', emoji: '💥', zh: '美漫英雄', zhCn: '美漫英雄', en: 'Marvel/DC superhero comic book art, bold ink lines, dramatic halftone dots, dynamic foreshortening, heroic sports-poster energy', img: 'img/style/st17.jpg' }
+        { id: 'st1', emoji: '🍃', zh: '吉卜力風', zhCn: '吉卜力风', zhLong: '吉卜力動畫感：柔和粉彩水彩、溫暖散射光、手繪質感、安靜自然', zhCnLong: '吉卜力动画感：柔和粉彩水彩、温暖散射光、手绘质感、安静自然', en: 'Studio Ghibli inspired soft pastel watercolor, warm gentle light', img: 'img/style/st1.jpg' },
+        { id: 'st2', emoji: '😊', zh: '可愛插畫', zhCn: '可爱插画', zhLong: '兒童友好可愛插畫：圓潤造型、明亮開心、清楚主體', zhCnLong: '儿童友好可爱插画：圆润造型、明亮开心、清楚主体', en: 'cute friendly children illustration', img: 'img/style/st2.jpg' },
+        { id: 'st3', emoji: '🎨', zh: '水彩溫柔', zhCn: '水彩温柔', zhLong: '柔和水彩繪畫：淡彩暈染、紙質肌理、溫柔筆觸', zhCnLong: '柔和水彩绘画：淡彩晕染、纸质肌理、温柔笔触', en: 'soft gentle watercolor painting', img: 'img/style/st3.jpg' },
+        { id: 'st4', emoji: '🧁', zh: '粉彩童趣', zhCn: '粉彩童趣', zhLong: '粉彩繪本風：馬卡龍色、童趣造型、故事書插圖感', zhCnLong: '粉彩绘本风：马卡龙色、童趣造型、故事书插图感', en: 'pastel kids picture-book style', img: 'img/style/st4.jpg' },
+        { id: 'st5', emoji: '🪧', zh: '平面海報', zhCn: '平面海报', zhLong: '平面大膽海報設計：色塊分明、圖形簡化、活動宣傳版式', zhCnLong: '平面大胆海报设计：色块分明、图形简化、活动宣传版式', en: 'flat bold poster graphic design', img: 'img/style/st5.jpg' },
+        { id: 'st6', emoji: '⬜', zh: '簡潔現代', zhCn: '简洁现代', zhLong: '簡潔現代平面：留白多、線條乾淨、低裝飾', zhCnLong: '简洁现代平面：留白多、线条干净、低装饰', en: 'clean modern simple graphic', img: 'img/style/st6.jpg' },
+        { id: 'st7', emoji: '🖍️', zh: '蠟筆手繪', zhCn: '蜡笔手绘', zhLong: '蠟筆手繪童趣：粗糙蠟筆紋理、不完美筆觸、兒童畫感', zhCnLong: '蜡笔手绘童趣：粗糙蜡笔纹理、不完美笔触、儿童画感', en: 'crayon hand-drawn childlike style', img: 'img/style/st7.jpg' },
+        { id: 'st8', emoji: '🧸', zh: '黏土公仔', zhCn: '粘土公仔', zhLong: '可愛黏土定格感：塑膠泥材質、圓潤公仔、手工立體', zhCnLong: '可爱黏土定格感：塑胶泥材质、圆润公仔、手工立体', en: 'cute claymation clay figure look', img: 'img/style/st8.jpg' },
+        { id: 'st9', emoji: '📄', zh: '紙藝剪貼', zhCn: '纸艺剪贴', zhLong: '紙藝拼貼：色紙層次、剪影邊緣、手工剪貼構圖', zhCnLong: '纸艺拼贴：色纸层次、剪影边缘、手工剪贴构图', en: 'paper-cut collage craft style', img: 'img/style/st9.jpg' },
+        { id: 'st10', emoji: '✏️', zh: '漫畫線稿', zhCn: '漫画线稿', zhLong: '乾淨漫畫線稿：清楚墨線、淡色平塗、少陰影', zhCnLong: '干净漫画线稿：清楚墨线、淡色平涂、少阴影', en: 'clean comic line art with soft color fill', img: 'img/style/st10.jpg' },
+        { id: 'st11', emoji: '✨', zh: '柔光動畫', zhCn: '柔光动画', zhLong: '柔光2D動畫靜幀：柔邊光暈、乾淨上色、動畫電影截圖感', zhCnLong: '柔光2D动画静帧：柔边光晕、干净上色、动画电影截图感', en: 'soft-light 2D animation still frame', img: 'img/style/st11.jpg' },
+        { id: 'st12', emoji: '🎌', zh: '日本動漫', zhCn: '日本动漫', zhLong: '日本動畫賽璐璐風：清楚分色、大眼神表情、校園運動活力，非寫實', zhCnLong: '日本动画赛璐璐风：清楚分色、大眼神表情、校园运动活力，非写实', en: 'Japanese anime style, clean cel shading, big expressive eyes, vibrant school-sports energy', img: 'img/style/st12.jpg' },
+        { id: 'st13', emoji: '🗽', zh: '美國動漫', zhCn: '美国动漫', zhLong: '美國卡通／週六早動畫風：粗輪廓、彈跳形體、高飽和，非超級英雄美漫', zhCnLong: '美国卡通／周六早动画风：粗轮廓、弹跳形体、高饱和，非超级英雄美漫', en: 'American cartoon style, bold outlines, bouncy shapes, bright Saturday-morning energy', img: 'img/style/st13.jpg' },
+        { id: 'st14', emoji: '🧀', zh: '獎門狗風', zhCn: '超级无敌奖门狗风', zhLong: '華萊士與阿G／Aardman黏土定格：手工塑膠泥紋理、英國怪趣、定格動畫質感', zhCnLong: '华莱士与阿G／Aardman黏土定格：手工塑胶泥纹理、英国怪趣、定格动画质感', en: 'Wallace and Gromit / Aardman claymation look, handmade plasticine texture, quirky British stop-motion charm', img: 'img/style/st14.jpg' },
+        { id: 'st15', emoji: '💗', zh: '百分百感覺', zhCn: '百分百感觉', zhLong: '香港現代青春漫畫／《百分百感覺》雜誌感：柔和時尚線條五官、乾淨網點、都會校園氣質，非日系大眼動漫', zhCnLong: '香港现代青春漫画／《百分百感觉》杂志感：柔和时尚线条五官、干净网点、都会校园气质，非日系大眼动漫', en: 'modern HK youth manga, soft fashion-line faces, clean screen-tone, Feel 100% magazine vibe, gentle urban school energy', img: 'img/style/st15.jpg' },
+        { id: 'st16', emoji: '🤠', zh: '牛仔漫畫', zhCn: '牛仔漫画', zhLong: '1970–80年代香港四格笑料漫畫、王司馬《牛仔》墨線：粗毛筆勾邊、簡單五官、報紙漫畫感、日常幽默，非寫實、非美式英雄漫、非西部牛仔寫真', zhCnLong: '1970–80年代香港四格笑料漫画、王司马《牛仔》墨线：粗毛笔勾边、简单五官、报纸漫画感、日常幽默，非写实、非美式英雄漫、非西部牛仔写真', en: 'classic 1970s–80s HK 4-panel gag comic, Wang Sima Cowboy ink, thick brush outlines, simple faces, satirical daily-life charm', img: 'img/style/st16.jpg' },
+        { id: 'st17', emoji: '💥', zh: '美漫英雄', zhCn: '美漫英雄', zhLong: 'Marvel/DC 美式超級英雄漫畫繪畫：粗黑墨線、本戴網點halftone、戲劇光影、動態透視，英雄海報能量；禁止商標角色與已知超級英雄戲服', zhCnLong: 'Marvel/DC 美式超级英雄漫画绘画：粗黑墨线、本戴网点halftone、戏剧光影、动态透视，英雄海报能量；禁止商标角色与已知超级英雄戏服', en: 'Marvel/DC superhero comic book art, bold ink lines, dramatic halftone dots, dynamic foreshortening, heroic sports-poster energy', img: 'img/style/st17.jpg' }
       ]
     }
   ];
@@ -850,6 +852,19 @@
   function joinEn(items) {
     return items.map(function (it) { return it.en; }).join(', ');
   }
+  function joinStylePrompt(items, shortKey, longKey) {
+    return items.map(function (it) {
+      var shortN = it[shortKey] || it.zh;
+      var longN = it[longKey] || it.zhLong || it.en || '';
+      return longN ? (shortN + '（' + longN + '）') : shortN;
+    }).join('；');
+  }
+  function joinStyleEn(items) {
+    return items.map(function (it) {
+      var shortN = it.zh || it.id;
+      return shortN + ': ' + (it.en || '');
+    }).join('; ');
+  }
 
   function buildPrompts() {
     var story = findItems(1, sel[1]);
@@ -875,7 +890,7 @@
     if (color.length) zhParts.push('色彩：' + joinZh(color, 'zh'));
     if (ai.length) zhParts.push('AI元素：' + joinZh(ai, 'zh'));
     if (inc.length) zhParts.push('共融：' + joinZh(inc, 'zh'));
-    if (style.length) zhParts.push('藝術風格：' + joinZh(style, 'zh'));
+    if (style.length) zhParts.push('藝術風格（嚴格跟隨，短名僅標籤）：' + joinStylePrompt(style, 'zh', 'zhLong'));
     zhParts.push('必印清晰大字（三行，缺一不可）：\n' + FIXED_BANNER_LINE.zh);
     if (title.length) zhParts.push('額外標題（可選）：' + joinZh(title, 'zh') + '（清晰可讀）');
     if (ct) zhParts.push('學生自訂文字：' + ct);
@@ -890,7 +905,7 @@
     if (color.length) cnParts.push('色彩：' + joinZh(color, 'zhCn'));
     if (ai.length) cnParts.push('AI元素：' + joinZh(ai, 'zhCn'));
     if (inc.length) cnParts.push('共融：' + joinZh(inc, 'zhCn'));
-    if (style.length) cnParts.push('艺术风格：' + joinZh(style, 'zhCn'));
+    if (style.length) cnParts.push('艺术风格（严格跟随，短名仅标签）：' + joinStylePrompt(style, 'zhCn', 'zhCnLong'));
     cnParts.push('必印清晰大字（三行，缺一不可）：\n' + FIXED_BANNER_LINE.cn);
     if (title.length) cnParts.push('额外标题（可选）：' + joinZh(title, 'zhCn') + '（清晰可读）');
     if (ct) cnParts.push('学生自订文字：' + ct);
@@ -905,7 +920,7 @@
     if (color.length) enParts.push('colors: ' + joinEn(color));
     if (ai.length) enParts.push('AI elements: ' + joinEn(ai));
     if (inc.length) enParts.push('inclusion: ' + joinEn(inc));
-    if (style.length) enParts.push('art style: ' + joinEn(style));
+    if (style.length) enParts.push('art style (follow strictly; short label is index only): ' + joinStyleEn(style));
     enParts.push('MUST print these three clear large text lines on the banner (all required, missing none):\n' + FIXED_BANNER_LINE.en);
     if (title.length) enParts.push('optional extra title text (clear readable): "' + joinEn(title) + '"');
     if (ct) enParts.push('student custom text on banner: "' + ct + '"');
