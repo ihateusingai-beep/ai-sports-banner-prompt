@@ -8,6 +8,7 @@
 <!-- MARKER: STYLE-ST12-14 -->
 <!-- MARKER: STYLE-ST15-17 -->
 <!-- MARKER: STYLE-PROMPT-LONG -->
+<!-- MARKER: UX-TAP-SPEAK-RESET -->
 <!-- MARKER: FIXED-BANNER-TEXT-T1 -->
 <!-- MARKER: V5-VOCAB-EXPAND -->
 <!-- PREV: V2-SPLIT-TEXT-LAYOUT -->
@@ -185,17 +186,16 @@
     font-size: var(--card-label); font-weight: 800; color: var(--green-dark);
     text-align: center; line-height: 1.2; word-break: break-word;
   }
-  .card .speak-btn {
-    position: absolute; left: 4px; top: 4px; z-index: 2;
-    width: 1.85rem; height: 1.85rem; border-radius: 50%;
-    border: 2px solid #86efac; background: #ecfdf5; color: #14532d;
-    font-size: 0.85rem; line-height: 1; padding: 0; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 1px 3px rgba(21,128,61,0.15);
-    user-select: none; -webkit-user-select: none;
+  /* card speak-btn removed: tap card = speak label */
+  .card .speak-btn { display: none !important; }
+  .btn-reset {
+    min-height: 48px; width: 100%; margin-top: 0.15rem;
+    border-radius: 0.85rem; border: 3px solid #f59e0b;
+    background: #fef3c7; color: #92400e;
+    font: inherit; font-size: 1.05rem; font-weight: 900; cursor: pointer;
+    box-shadow: 0 2px 0 #f59e0b;
   }
-  .card .speak-btn:active { transform: scale(0.92); background: #bbf7d0; }
-  .card.disabled .speak-btn { pointer-events: auto; opacity: 1; filter: none; }
+  .btn-reset:active { transform: scale(0.98); background: #fde68a; }
   .card .swatch {
     width: 70%; max-width: 72px; aspect-ratio: 1; border-radius: 0.65rem;
     border: 2px solid rgba(0,0,0,0.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4);
@@ -220,9 +220,6 @@
   }
   .card.disabled {
     opacity: 0.55; cursor: not-allowed; filter: grayscale(0.35);
-  }
-  .card.disabled .speak-btn {
-    opacity: 1; filter: none; cursor: pointer;
   }
   .orient-lock-hint {
     text-align: center; font-size: 0.78rem; font-weight: 700; color: #a16207;
@@ -475,7 +472,7 @@
         </div>
         <div class="wiz-panel" data-step="9" id="panel-9">
           <h2>方向同排位</h2>
-          <p class="hint">方向單選 · 先方向後排位</p>
+          <p class="hint">方向／排位各撳一次即揀 · 老師可幫手</p>
           <div class="text-step">
             <div class="text-block">
               <h3>① 方向（先揀）</h3>
@@ -510,6 +507,7 @@
               <button type="button" class="btn-copy" id="btnCopy">複製提詞</button>
               <button type="button" class="btn-copy-neg" id="btnCopyNeg">複製 Negative</button>
             </div>
+            <button type="button" class="btn-reset" id="btnReset" aria-label="重設給下一位學生">🔄 重設 · 下一位</button>
           </div>
         </div>
       </div>
@@ -533,6 +531,7 @@
   // MARKER: STYLE-ST12-14
   // MARKER: STYLE-ST15-17
   // MARKER: STYLE-PROMPT-LONG
+  // MARKER: UX-TAP-SPEAK-RESET
 
   var TEACH_N = 3;
   var WIZ_N = 10;
@@ -682,6 +681,24 @@
   var wizStep = 1;
   var pendingId = null;
   var pendingTag = null;
+  function labelOf(stepOrTag, id) {
+    var items = null;
+    if (typeof stepOrTag === 'number') {
+      var conf = STEPS[stepOrTag];
+      items = conf && conf.items;
+    } else if (stepOrTag === 'title') items = TITLE_ITEMS;
+    else if (stepOrTag === 'orient') items = ORIENT_ITEMS;
+    else if (stepOrTag === 'place') items = PLACE_ITEMS;
+    if (!items) return '';
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].id === id) return items[i].zh || '';
+    }
+    return '';
+  }
+  function speakCardLabel(stepOrTag, id) {
+    var t = labelOf(stepOrTag, id);
+    if (t) speakYue(t);
+  }
   var lang = 'zh';
   var sel = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], title: [], orient: [], place: [] };
   function sanitizeTitleSel() {
@@ -1071,13 +1088,12 @@
         media = '<div class="ce" aria-hidden="true">' + it.emoji + '</div>';
       }
       html += '<button type="button" class="' + cls + '" data-id="' + it.id + '" data-step="' + step + '" aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
-        speakBtnHtml(it.zh) + media + '<div class="cl">' + it.zh + '</div></button>';
+        media + '<div class="cl">' + it.zh + '</div></button>';
     });
     grid.innerHTML = html;
     Array.prototype.forEach.call(grid.querySelectorAll('.card'), function (btn) {
       btn.addEventListener('click', onCardClick);
     });
-    bindSpeakBtns(grid);
   }
 
   function renderChoiceGrid(gridId, items, selectedIds, stepTag, locked) {
@@ -1093,14 +1109,12 @@
       html += '<button type="button" class="' + cls + '" data-id="' + it.id + '" data-tag="' + stepTag + '"' +
         (locked || isDup ? ' aria-disabled="true" data-locked="1"' : '') +
         ' aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
-        speakBtnHtml(it.zh) +
         '<div class="ce" aria-hidden="true">' + it.emoji + '</div><div class="cl">' + it.zh + '</div></button>';
     });
     grid.innerHTML = html;
     Array.prototype.forEach.call(grid.querySelectorAll('.card'), function (btn) {
       btn.addEventListener('click', onStep7Card);
     });
-    bindSpeakBtns(grid);
   }
 
   function renderStepText() {
@@ -1127,16 +1141,15 @@
   function onStep7Card(e) {
     var btn = e.currentTarget;
     if (btn.getAttribute('data-locked') === '1' || btn.classList.contains('disabled')) {
-      if (!(e.target && e.target.closest && e.target.closest('.speak-btn'))) {
-        toast(btn.classList.contains('fixed-dup') ? '呢句已喺固定三行' : '請先揀方向');
-      }
+      toast(btn.classList.contains('fixed-dup') ? '呢句已喺固定三行' : '請先揀方向');
       return;
     }
     if (btn.disabled) return;
     var id = btn.dataset.id;
     var tag = btn.dataset.tag;
+    speakCardLabel(tag, id);
 
-    // title on step 8
+    // title on step 8 — multi, one tap toggle
     if (tag === 'title') {
       if (wizStep !== 8) return;
       var tlist = sel.title.slice();
@@ -1154,30 +1167,26 @@
       return;
     }
 
-    // orient / place on step 9
+    // orient / place on step 9 — one tap confirm (teacher assists)
     if (wizStep !== 9) return;
     if (tag === 'place' && sel.orient.length === 0) {
       toast('請先揀方向');
       return;
     }
-
-    var list = sel[tag].slice();
-    if (list.length === 1 && list[0] === id) {
-      pendingId = null; pendingTag = null; renderStepLayout(); return;
-    }
-    if (pendingId === id && pendingTag === tag) {
-      var prev = sel[tag][0];
-      sel[tag] = [id];
-      if (tag === 'orient' && prev && prev !== id) {
-        sel.place = [];
-      }
+    var prev = sel[tag][0];
+    if (prev === id) {
       pendingId = null; pendingTag = null;
-      renderStepLayout(); syncNav(); return;
+      renderStepLayout(); syncNav();
+      return;
     }
-    pendingId = id;
-    pendingTag = tag;
+    sel[tag] = [id];
+    if (tag === 'orient' && prev && prev !== id) {
+      sel.place = [];
+    }
+    pendingId = null;
+    pendingTag = null;
     renderStepLayout();
-    toast('再撳一次確認');
+    syncNav();
   }
 
   function stepMode(step) {
@@ -1196,6 +1205,7 @@
     var m = stepMode(step);
     var max = conf.max || 1;
     var list = sel[step].slice();
+    speakCardLabel(step, id);
 
     if (m === 'multi') {
       var idx = list.indexOf(id);
@@ -1211,21 +1221,11 @@
       return;
     }
 
-    if (list.length === 1 && list[0] === id) {
-      pendingId = null;
-      renderGrid(step);
-      return;
-    }
-    if (pendingId === id) {
-      sel[step] = [id];
-      pendingId = null;
-      renderGrid(step);
-      syncNav();
-      return;
-    }
-    pendingId = id;
+    // single: one tap select (no double confirm)
+    sel[step] = [id];
+    pendingId = null;
     renderGrid(step);
-    toast('再撳一次確認');
+    syncNav();
   }
 
   function showWizStep(n) {
@@ -1267,6 +1267,23 @@
     btnSkip.style.display = 'none';
     elTeachDots.style.visibility = 'hidden';
     showWizStep(1);
+  }
+
+  function fullResetForNextStudent() {
+    sel = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], title: [], orient: [], place: [] };
+    customText = '';
+    pendingId = null;
+    pendingTag = null;
+    lang = 'zh';
+    lastPrompt = { zh: '', cn: '', en: '' };
+    var inp = document.getElementById('customText');
+    if (inp) inp.value = '';
+    if (typeof syncCustomSpeakBtn === 'function') syncCustomSpeakBtn();
+    Array.prototype.forEach.call(document.querySelectorAll('.lang-tabs button'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-lang') === 'zh');
+    });
+    enterWizard();
+    toast('已重設 · 下一位從頭');
   }
 
   function backToTeach() {
@@ -1349,6 +1366,12 @@
     var n = lang === 'cn' ? NEG_CN : (lang === 'en' ? NEG_EN : NEG_ZH);
     copyText(n, 'Negative 已複製');
   });
+  var btnReset = document.getElementById('btnReset');
+  if (btnReset) {
+    btnReset.addEventListener('click', function () {
+      fullResetForNextStudent();
+    });
+  }
 
   buildTeachDots();
   buildWizDots();
